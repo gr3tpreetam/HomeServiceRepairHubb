@@ -1,0 +1,209 @@
+{
+  "info": {
+    "name": "Home Repair Service Hub - Lab 02",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Customer Profiles",
+      "item": [
+        {
+          "name": "Create Sam Patel (201)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sam Patel\",\n  \"email\": \"sam@example.test\",\n  \"description\": \"Customer in North District\",\n  \"areaTags\": [\"north-district\"]\n}"
+            },
+            "url": "{{baseUrl}}/api/profiles"
+          }
+        },
+        {
+          "name": "Create Duplicate Email Different Case (409)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sam Duplicate\",\n  \"email\": \"SAM@EXAMPLE.TEST\",\n  \"description\": \"Customer in North District\",\n  \"areaTags\": [\"north-district\"]\n}"
+            },
+            "url": "{{baseUrl}}/api/profiles"
+          }
+        },
+        {
+          "name": "Create Invalid Profile (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"email\": \"invalid-email\",\n  \"description\": \"\",\n  \"areaTags\": []\n}"
+            },
+            "url": "{{baseUrl}}/api/profiles"
+          }
+        },
+        {
+          "name": "List Profiles (200)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/profiles"
+          }
+        },
+        {
+          "name": "Get Profile By ID (200)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/profiles/1"
+          }
+        },
+        {
+          "name": "Get Missing Profile (404)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/profiles/9999"
+          }
+        },
+        {
+          "name": "Replace Profile (200)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sam Patel\",\n  \"email\": \"sam@example.test\",\n  \"description\": \"Customer in North District (verified)\",\n  \"areaTags\": [\"north-district\", \"downtown\"]\n}"
+            },
+            "url": "{{baseUrl}}/api/profiles/1"
+          }
+        },
+        {
+          "name": "Patch Profile Single Field (200)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Customer in North District - evenings preferred\"\n}"
+            },
+            "url": "{{baseUrl}}/api/profiles/1"
+          }
+        },
+        {
+          "name": "Search Profiles Exact Tag Case-Insensitive (200)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/profiles/search?tag=NORTH-DISTRICT"
+          }
+        },
+        {
+          "name": "Search Profiles Partial Tag Returns Empty (200)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/profiles/search?tag=north"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Repair Requests",
+      "item": [
+        {
+          "name": "Create Leaking Kitchen Tap (201)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Leaking kitchen tap\",\n  \"description\": \"Kitchen tap leaks at the base\",\n  \"categoryTags\": [\"plumbing\"],\n  \"ownerId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/listings"
+          }
+        },
+        {
+          "name": "Create Request For Unknown Owner (404)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Broken switch\",\n  \"description\": \"Hallway light switch flickers\",\n  \"categoryTags\": [\"electrical\"],\n  \"ownerId\": 9999\n}"
+            },
+            "url": "{{baseUrl}}/api/listings"
+          }
+        },
+        {
+          "name": "List Requests (200)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings"
+          }
+        },
+        {
+          "name": "Get Request By ID (200)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/1"
+          }
+        },
+        {
+          "name": "Get Missing Request (404)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/9999"
+          }
+        },
+        {
+          "name": "Replace Request (200)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Leaking kitchen tap\",\n  \"description\": \"Kitchen tap leaks steadily at the base and needs seal replacement\",\n  \"categoryTags\": [\"plumbing\", \"kitchen\"],\n  \"ownerId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/listings/1"
+          }
+        },
+        {
+          "name": "Patch Request Single Field (200)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Urgent leaking kitchen tap\"\n}"
+            },
+            "url": "{{baseUrl}}/api/listings/1"
+          }
+        },
+        {
+          "name": "Search Requests Case-Insensitive Tag (200)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/search?tag=PLUMBING"
+          }
+        },
+        {
+          "name": "Get Requests By Existing Owner (200)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/by-owner/1"
+          }
+        },
+        {
+          "name": "Get Requests By Unknown Owner (404)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/by-owner/9999"
+          }
+        }
+      ]
+    }
+  ]
+}
